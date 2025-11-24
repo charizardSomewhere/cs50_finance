@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block main %}
+{{user}}
+
+<form action="/profile" method="post">
+
+    <input hidden type="text" value="{{user}}" name="username">
+    <p><input type="password" placeholder="Current Password" name="oldPass"></p>
+    <p><input type="password" placeholder="New Password" name="newPass1" id="password"></p>
+    <p><input type="password" placeholder="New Password Again" name="newPass2" id="password2"></p>
+    <button type="submit">Confirm Password Change</button>
+</form>
+
+<script>
+    function checkPasswords(event) {
+        const pass = document.getElementById("password").value;
+        const confirm = document.getElementById("password2").value;
+
+        if (pass !== confirm) {
+            alert("Passwords do not match!");
+            // Stop the submission
+            event.preventDefault();
+            return false;
+        }
+        // continue submission
+        return true;
+    }
+</script>
+
+
+{% endblock %}

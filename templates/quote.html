@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+
+{% block main %}
+
+QUOTE
+<p>{{ username }}</p>
+<p>Cash: {{ cash }}</p>
+
+<table class="table table-bordered table-striped table-hover mt-3">
+  <thead>
+    <tr>
+      <th></th>
+      <th>Symbol</th>
+      <th>Price</th>
+    </tr>
+  </thead>
+    <tbody>
+        {% for sym in listQuote %}
+            <tr>
+                <td>
+                    <input type="radio"
+                    name="rowpick"
+                    value="{{ sym }}"
+                    data-price="{{ price_map[sym]|float }}">
+                </td>
+                <td>{{ sym }}</td>
+                <td>{{ "%.2f"|format(price_map[sym]) }}</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<form id="buyForm" action="/buyFromZero" method="post" class="d-inline">
+  <input type="hidden" name="symbol" id="symbol-buy">
+  <input type="hidden" name="price"  id="price-of-symbol">
+  <button id="buyBtn" type="submit" class="btn btn-success" disabled>Buy</button>
+</form>
+
+<form action="/" method="get">
+    <p></p>
+    <button type="submit">Go back to positions</button>
+</form>
+
+<script>
+document.addEventListener('change', (e) => {
+  if (!e.target.matches('input[name="rowpick"]')) return;
+  document.getElementById('symbol-buy').value   = e.target.value;
+  document.getElementById('price-of-symbol').value = e.target.dataset.price;
+  document.getElementById('buyBtn').disabled = false;
+});
+
+const picked = document.querySelector('input[name="rowpick"]:checked');
+if (picked) picked.dispatchEvent(new Event('change', { bubbles: true }));
+</script>
+
+{% endblock %}

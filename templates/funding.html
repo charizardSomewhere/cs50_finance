@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+
+{% block main %}
+<form method="post" action="/funding">
+    <p>Cash: {{cash}}</p>
+    <input placeholder="Insert money" type="number" required min="1" name="added">
+    <button type="submit">Fund</button>
+
+</form>
+
+
+{% endblock %}

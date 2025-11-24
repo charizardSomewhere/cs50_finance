@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Log In
+{% endblock %}
+
+{% block main %}
+    <form action="/register" method="post" onsubmit="return checkPasswords(event)">
+        <div class="mb-3">
+            <input autocomplete="off" autofocus class="form-control mx-auto w-auto" name="username" placeholder="Username" type="text">
+        </div>
+        <div class="mb-3">
+            <input class="form-control mx-auto w-auto" name="password" id="password" placeholder="Password" type="password">
+        </div>
+        <div class="mb-3">
+            <input class="form-control mx-auto w-auto" name="password2" id="password2" placeholder="Password Again" type="password">
+        </div>
+        <button class="btn btn-primary" type="submit">Register</button>
+    </form>
+abc...123
+<script>
+    function checkPasswords(event) {
+        const pass = document.getElementById("password").value;
+        const confirm = document.getElementById("password2").value;
+
+        if (pass !== confirm) {
+            alert("Passwords do not match!");
+            // Stop the submission
+            event.preventDefault();
+            return false;
+        }
+        // continue submission
+        return true;
+    }
+</script>
+{% endblock %}
+

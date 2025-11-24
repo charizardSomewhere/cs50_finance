@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+
+{% block main %}
+<!-- Cash: {{cash}}&nbsp;&nbsp;&nbsp;
+Cash after selling all of your stocks: {{Combined}}&nbsp;&nbsp;&nbsp;
+<input readonly value={{symbol}} name="symbol"/>&nbsp;&nbsp;&nbsp;
+<input readonly value={{cost}} name="cost"/>&nbsp;&nbsp;&nbsp;
+<input max={{qty}} min="1" type="number"/>
+&nbsp;&nbsp;&nbsp;Profit: {{profit}} -->
+
+<form id="sellForm" action="/buyComplete" method="post">
+    Cash: {{cash}}&nbsp;&nbsp;
+    <br>
+    Symbol: {{symbol}}&nbsp;&nbsp;Price: {{price}}&nbsp;&nbsp;&nbsp;&nbsp;Current Amount: {{qty}}&nbsp;&nbsp;&nbsp;&nbsp;
+
+    <!-- values to post -->
+    <input hidden type="text" name="symbol" value="{{symbol}}">
+    <input hidden type="number" name="total" value="{{qty}}">
+    <input hidden type="number" name="id" value="{{id}}">
+    <input hidden type="number" name="cost" value="{{cost}}">
+    <input hidden type="number" name="price" id="price" step="any" value="{{ price|float }}">
+    <input hidden type="number" name="cash"  id="cash"  step="any" value="{{ cash|float }}">  
+
+    Purchase amount: <input id="purchaseAmt" name="number" type="number" min="1" max="999" required>
+
+
+  <button type="submit" id="buyBtn">Place Order</button>
+  <span id="err" style="color:red;"></span>
+</form>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const price = +document.getElementById('price').value;
+  const cash  = +document.getElementById('cash').value;
+  const amt   = document.getElementById('purchaseAmt');
+  const btn   = document.getElementById('buyBtn');
+  const err   = document.getElementById('err');
+
+  amt.addEventListener('input', function () {
+    const n = amt.valueAsNumber;
+    if (!Number.isFinite(n)) { btn.disabled = true; err.textContent = ''; return; }
+    const ok = n > 0 && n * price <= cash;
+    btn.disabled = !ok;
+    err.textContent = ok ? '' : `Need ${(n*price).toFixed(2)}, have ${cash.toFixed(2)}`;
+  });
+});
+</script>
+
+{% endblock %}

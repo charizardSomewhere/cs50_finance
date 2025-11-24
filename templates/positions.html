@@ -1,0 +1,69 @@
+
+
+
+{% extends "layout.html" %}
+
+{% block main %}
+{{ username }}
+<p>Cash: {{ cash }}</p>
+<p>Cash after selling stocks: {{after}}</p>
+
+<!-- Forms live here (NOT around the table) -->
+
+
+<table class="table table-bordered table-striped table-hover mt-3">
+  <thead>
+    <tr>
+      <th></th>
+      <th>Symbol</th>
+      <th>Quantity</th>
+      <th>Cost</th>
+      <th>Profit</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for position in positions %}
+      <tr>
+        <td>
+          <!-- Radios are in the table, not inside any form -->
+          <input type="radio" name="rowpick" value="{{ position.symbol }}">
+        </td>
+        <td>{{ position.symbol }}</td>
+        <td>{{ position.qty }}</td>
+        <td>{{ position.cost }}</td>
+        <td>{{ position.profit }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<form id="buyForm" action="/buy" method="post" class="d-inline">
+  <input type="hidden" name="symbol" id="symbol-buy">
+  <button id="buyBtn" type="submit" class="btn btn-success" disabled>Buy</button>
+</form>
+
+<form id="sellForm" action="/sell" method="post" class="d-inline">
+  <input type="hidden" name="symbol" id="symbol-sell">
+  <button id="sellBtn" type="submit" class="btn btn-danger" disabled>Sell</button>
+</form>
+
+<script>
+  // When a radio is picked, copy its value into each form's hidden input
+  // and enable the buttons.
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches('input[name="rowpick"]')) return;
+
+    const val = e.target.value;
+    document.getElementById('symbol-buy').value  = val;
+    document.getElementById('symbol-sell').value = val;
+
+    document.getElementById('buyBtn').disabled  = false;
+    document.getElementById('sellBtn').disabled = false;
+  });
+
+  // If the page loads with a radio already checked (back/forward cache),
+  // initialize the hidden inputs + buttons.
+  const picked = document.querySelector('input[name="rowpick"]:checked');
+  if (picked) picked.dispatchEvent(new Event('change', { bubbles: true }));
+</script>
+{% endblock %}

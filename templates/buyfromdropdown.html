@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+
+{% block main %}
+<!-- Cash: {{cash}}&nbsp;&nbsp;&nbsp;
+Cash after selling all of your stocks: {{Combined}}&nbsp;&nbsp;&nbsp;
+<input readonly value={{symbol}} name="symbol"/>&nbsp;&nbsp;&nbsp;
+<input readonly value={{cost}} name="cost"/>&nbsp;&nbsp;&nbsp;
+<input max={{qty}} min="1" type="number"/>
+&nbsp;&nbsp;&nbsp;Profit: {{profit}} -->
+
+<form id="sellForm" action="/buyComplete" method="post">
+    Cash: {{cash}}&nbsp;&nbsp;
+    <br>
+    
+
+    <!-- values to post -->
+     <input type="hidden" name="price" id="priceVal">
+     
+    Stock: <select id="symbol" name="symbol">
+            {% for symbol in symbols %}
+                <option value="{{symbol}}" data-price="{{quotes[symbol]|float}}">{{symbol}}</option>
+            {% endfor %}
+           </select>
+    <span id="price">Price: </span>
+    Purchase amount: <input id="purchaseAmt" name="number" type="number" min="1" max="999" required>
+
+
+  <button type="submit" id="buyBtn">Place Order</button>
+  <span id="err" style="color:red;"></span>
+</form>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const sel = document.getElementById('symbol');
+  const out = document.getElementById('price');
+  const priceInput = document.getElementById('priceVal');
+
+  function update() {
+    const opt = sel.selectedOptions[0];
+    const p = opt ? parseFloat(opt.dataset.price) : NaN;
+    if (Number.isFinite(p)) {
+      out.textContent = `Price: ${p.toFixed(2)}`;
+      priceInput.value = p;              // <-- this is what gets POSTed
+    } else {
+      out.textContent = 'Price: —';
+      priceInput.value = '';
+    }
+  }
+
+  sel.addEventListener('change', update);
+  update(); // set initial value on page load
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+
+{% block main %}
+Stock sold: {{name}}&nbsp;&nbsp;&nbsp;
+Cash: {{cash}}&nbsp;&nbsp;&nbsp;
+Stocks left over: {{leftovers}}&nbsp;&nbsp;&nbsp;
+
+<form action="/" method="get">
+    <p></p>
+    <button type="submit">Go back to positions</button>
+</form>
+
+{% endblock %}

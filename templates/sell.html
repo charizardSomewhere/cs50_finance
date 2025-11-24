@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+
+{% block main %}
+<!-- Cash: {{cash}}&nbsp;&nbsp;&nbsp;
+Cash after selling all of your stocks: {{Combined}}&nbsp;&nbsp;&nbsp;
+<input readonly value={{symbol}} name="symbol"/>&nbsp;&nbsp;&nbsp;
+<input readonly value={{cost}} name="cost"/>&nbsp;&nbsp;&nbsp;
+<input max={{qty}} min="1" type="number"/>
+&nbsp;&nbsp;&nbsp;Profit: {{profit}} -->
+
+<form id="sellForm" action="/sellComplete" method="post">
+  Cash: {{cash}}&nbsp;&nbsp;Cash after selling all of your stocks: {{Combined}}
+  <br>
+  Symbol: {{symbol}}&nbsp;&nbsp;Cost: {{cost}}&nbsp;&nbsp;Quantity: {{qty}}&nbsp;&nbsp;Profit (all): {{profit}}
+
+  <!-- values to post -->
+  <input hidden type="text" name="symbol" value="{{symbol}}">
+  <input hidden type="number" name="profit" value="{{profit}}">
+  <input hidden type="number" name="total" value="{{qty}}">
+  <input hidden type="number" name="id" value="{{id}}">
+  <input hidden type="number" name="cost" value="{{cost}}">
+
+    Sell amount: <input name="number" type="number" min="1" max="{{qty}}" required>
+
+
+  <button type="submit">Place Order</button>
+</form>
+
+{% endblock %}
